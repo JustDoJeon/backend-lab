@@ -1,8 +1,10 @@
 package com.dodo.backendlab.product.service;
 
+import com.dodo.backendlab.product.domain.Product;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
 import com.dodo.backendlab.product.dto.ProductListResponse;
 import com.dodo.backendlab.product.dto.ProductResponse;
+import com.dodo.backendlab.product.exception.ProductNotFoundException;
 import com.dodo.backendlab.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,19 +20,25 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
 
     @Override
-    public ProductResponse getProduct(Long id) {
-        productRepository.findById(id).ifPresentOrElse();
-        return null;
+    public Product getProduct(Long id) {
+       return  productRepository.findById(id).orElseThrow(ProductNotFoundException::new);
     }
 
     @Override
-    public List<ProductListResponse> getProuctList() {
-        return List.of();
+    public List<Product> getProuctList() {
+
+        return productRepository.findAll();
+
     }
 
     @Override
     public void createProduct(ProductCreateRequestDto productCreateRequestDto) {
 
+        //이미 있는애인지 봐야하는거아닌가
+
+        Product newProduct = Product.createProduct(productCreateRequestDto.name(), productCreateRequestDto.price(), productCreateRequestDto.stockQuantity());
+
+        productRepository.save(newProduct);
 
     }
 }
