@@ -34,7 +34,6 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public void createProduct(ProductCreateRequestDto productCreateRequestDto) {
 
-        //이미 있는애인지 봐야하는거아닌가
 
         Product newProduct = Product.createProduct(productCreateRequestDto.name(), productCreateRequestDto.price(), productCreateRequestDto.stockQuantity());
 

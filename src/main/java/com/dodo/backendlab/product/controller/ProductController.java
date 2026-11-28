@@ -4,6 +4,7 @@ import com.dodo.backendlab.product.domain.Product;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
 import com.dodo.backendlab.product.dto.ProductCreateResponseDto;
 import com.dodo.backendlab.product.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,7 @@ public class ProductController {
     private final ProductService productService;
 
     @PostMapping
-    public ResponseEntity<Void> createProduct(@RequestBody ProductCreateRequestDto dto) {
+    public ResponseEntity<Void> createProduct(@RequestBody @Valid ProductCreateRequestDto dto) {
 
         productService.createProduct(dto);
 
