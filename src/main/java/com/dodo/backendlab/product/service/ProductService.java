@@ -9,9 +9,9 @@ import java.util.List;
 
 public interface ProductService {
 
-    Product getProduct(Long id);
+    ProductResponse getProduct(Long id);
 
-    List<Product> getProuctList();
+    List<ProductResponse> getProuctList();
 
     void createProduct(ProductCreateRequestDto productCreateRequestDto);
 

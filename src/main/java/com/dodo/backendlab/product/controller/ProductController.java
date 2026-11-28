@@ -3,15 +3,15 @@ package com.dodo.backendlab.product.controller;
 import com.dodo.backendlab.product.domain.Product;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
 import com.dodo.backendlab.product.dto.ProductCreateResponseDto;
+import com.dodo.backendlab.product.dto.ProductResponse;
 import com.dodo.backendlab.product.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RequiredArgsConstructor
 @RequestMapping("/api/products")
@@ -25,6 +25,22 @@ public class ProductController {
         productService.createProduct(dto);
 
         return new ResponseEntity<Void>(HttpStatus.CREATED);
+    }
+
+
+    @GetMapping("/{productId}")
+    public ResponseEntity<ProductResponse> getProduct(@PathVariable("productId") Long id){
+        ProductResponse productResponse = productService.getProduct(id);
+
+        return new ResponseEntity<>(productResponse, HttpStatus.OK);
+
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ProductResponse>> getAllProduct(){
+        List<ProductResponse> productResponse = productService.getProuctList();
+
+        return new ResponseEntity<>(productResponse, HttpStatus.OK);
 
     }
 }
