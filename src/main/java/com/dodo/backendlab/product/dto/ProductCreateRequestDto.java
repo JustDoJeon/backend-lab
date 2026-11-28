@@ -7,11 +7,15 @@ import jakarta.validation.constraints.PositiveOrZero;
 
 public record ProductCreateRequestDto(
 
-        @NotBlank @NotNull
+        @NotBlank(message = "상품명은 필수입니다.")
         String name,
-        @Positive(message = "가격은 0 보다 커야합니다. ") @NotNull
+
+        @NotNull(message = "가격은 필수입니다.")
+        @Positive(message = "가격은 0보다 커야 합니다.")
         Long price,
+
+        @NotNull(message = "재고 수량은 필수입니다.")
         @PositiveOrZero(message = "재고는 0 이상이어야 합니다.")
-        int stockQuantity
+        Integer stockQuantity
 ) {
 }
