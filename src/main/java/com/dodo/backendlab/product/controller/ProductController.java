@@ -29,7 +29,7 @@ public class ProductController {
 
 
     @GetMapping("/{productId}")
-    public ResponseEntity<ProductResponse> getProduct(@PathVariable("productId") Long id){
+    public ResponseEntity<ProductResponse> getProduct(@PathVariable("productId") Long id) {
         ProductResponse productResponse = productService.getProduct(id);
 
         return new ResponseEntity<>(productResponse, HttpStatus.OK);
@@ -37,15 +37,16 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProductResponse>> getAllProduct(){
+    public ResponseEntity<List<ProductResponse>> getAllProduct() {
         List<ProductResponse> productResponse = productService.getAllProducts();
 
         return new ResponseEntity<>(productResponse, HttpStatus.OK);
     }
 
     @PutMapping("/{productId}")
-    public ResponseEntity<ProductUpdateResponseDto> updateProduct(@PathVariable("productId") Long id, @RequestBody ProductUpdateRequestDto requestDto){
-        productService.updateProduct(id, requestDto);
+    public ResponseEntity<ProductUpdateResponseDto> updateProduct(@PathVariable("productId") Long id, @RequestBody ProductUpdateRequestDto requestDto) {
+        ProductUpdateResponseDto response = productService.updateProduct(id, requestDto);
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
 }
