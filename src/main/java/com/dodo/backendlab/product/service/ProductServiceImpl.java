@@ -66,13 +66,13 @@ public class ProductServiceImpl implements ProductService {
 
         return ProductResponse.from(existProduct);
     }
-
+    @Transactional
     @Override
     public void deleteProduct(Long id) {
         Product existProduct = productRepository.findById(id)
                 .orElseThrow(ProductNotFoundException::new);
 
-        productRepository.deleteById(id);
+        productRepository.delete(existProduct);
 
     }
 }
