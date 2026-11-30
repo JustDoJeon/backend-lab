@@ -43,9 +43,9 @@ public class ProductController {
         return new ResponseEntity<>(productResponse, HttpStatus.OK);
     }
 
-    @PutMapping("/{productId}")
-    public ResponseEntity<ProductUpdateResponseDto> updateProduct(@PathVariable("productId") Long id, @RequestBody ProductUpdateRequestDto requestDto) {
-        ProductUpdateResponseDto response = productService.updateProduct(id, requestDto);
+    @PatchMapping("/{productId}")
+    public ResponseEntity<ProductResponse> updateProduct(@PathVariable("productId") Long id, @RequestBody ProductUpdateRequestDto requestDto) {
+        ProductResponse response = productService.updateProduct(id, requestDto);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

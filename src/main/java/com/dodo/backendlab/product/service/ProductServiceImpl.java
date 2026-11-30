@@ -58,15 +58,19 @@ public class ProductServiceImpl implements ProductService {
 
     @Transactional
     @Override
-    public ProductUpdateResponseDto updateProduct(Long id, ProductUpdateRequestDto productUpdateRequestDto) {
+    public ProductResponse updateProduct(
+            Long id, ProductUpdateRequestDto dto) {
 
-        Product existProduct = productRepository.findById(id).orElseThrow(ProductNotFoundException::new);
+        Product existProduct = productRepository.findById(id)
+                .orElseThrow(ProductNotFoundException::new);
 
-        Product newProduct = Product.updateProduct(existProduct, productUpdateRequestDto);
+        existProduct.updateProduct(
+                dto.productName(),
+                dto.price()
+        );
 
-        ProductUpdateResponseDto responseDto = ProductUpdateResponseDto.from(newProduct);
+        productRepository.flush();
 
-
-        return responseDto;
+        return ProductResponse.from(existProduct);
     }
 }

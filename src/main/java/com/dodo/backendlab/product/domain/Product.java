@@ -58,15 +58,21 @@ public class Product extends BaseTimeEntity {
         }
     }
 
-    public static Product updateProduct(Product product, ProductUpdateRequestDto dto) {
-        if (Objects.nonNull(dto.productName())) {
-            product.productName = dto.productName();
-        }
-        if (Objects.nonNull(dto.price())) {
-            product.price = dto.price();
+    public void updateProduct(String name, Long price) {
+
+        if (name != null) {
+            if (name.isBlank()) {
+                throw new IllegalArgumentException("상품명은 필수입니다.");
+            }
+            this.productName = name;
         }
 
-        return product;
+        if (price != null) {
+            if (price <= 0) {
+                throw new IllegalArgumentException("가격은 0보다 커야 합니다.");
+            }
+            this.price = price;
+        }
     }
 
 

@@ -15,6 +15,6 @@ public interface ProductService {
 
     void createProduct(ProductCreateRequestDto productCreateRequestDto);
 
-    ProductUpdateResponseDto updateProduct(Long id, ProductUpdateRequestDto productUpdateRequestDto);
+    ProductResponse updateProduct(Long id, ProductUpdateRequestDto productUpdateRequestDto);
 
 }
