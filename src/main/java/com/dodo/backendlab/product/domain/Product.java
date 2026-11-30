@@ -2,19 +2,23 @@ package com.dodo.backendlab.product.domain;
 
 import com.dodo.backendlab.product.common.BaseTimeEntity;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
+import com.dodo.backendlab.product.dto.ProductUpdateRequestDto;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @Table(name = "product")
-@Entity @Getter
+@Entity
+@Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Product extends BaseTimeEntity {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
@@ -27,9 +31,9 @@ public class Product extends BaseTimeEntity {
     private int stockQuantity;
 
 
-    public static Product createProduct(String productName,Long price, int stockQuantity){
+    public static Product createProduct(String productName, Long price, int stockQuantity) {
 
-        validate(productName,price,stockQuantity);
+        validate(productName, price, stockQuantity);
 
         Product product = new Product();
         product.productName = productName;
@@ -52,6 +56,17 @@ public class Product extends BaseTimeEntity {
         if (stockQuantity < 0) {
             throw new IllegalArgumentException("재고는 0 이상이어야 합니다.");
         }
+    }
+
+    public static Product updateProduct(Product product, ProductUpdateRequestDto dto) {
+        if (Objects.nonNull(dto.productName())) {
+            product.productName = dto.productName();
+        }
+        if (Objects.nonNull(dto.price())) {
+            product.price = dto.price();
+        }
+
+        return product;
     }
 
 

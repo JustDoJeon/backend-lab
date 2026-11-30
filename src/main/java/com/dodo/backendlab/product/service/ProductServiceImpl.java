@@ -3,6 +3,8 @@ package com.dodo.backendlab.product.service;
 import com.dodo.backendlab.product.domain.Product;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
 import com.dodo.backendlab.product.dto.ProductResponse;
+import com.dodo.backendlab.product.dto.ProductUpdateRequestDto;
+import com.dodo.backendlab.product.dto.ProductUpdateResponseDto;
 import com.dodo.backendlab.product.exception.ProductNotFoundException;
 import com.dodo.backendlab.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -52,5 +54,19 @@ public class ProductServiceImpl implements ProductService {
 
         productRepository.save(newProduct);
 
+    }
+
+    @Transactional
+    @Override
+    public ProductUpdateResponseDto updateProduct(Long id, ProductUpdateRequestDto productUpdateRequestDto) {
+
+        Product existProduct = productRepository.findById(id).orElseThrow(ProductNotFoundException::new);
+
+        Product newProduct = Product.updateProduct(existProduct, productUpdateRequestDto);
+
+        ProductUpdateResponseDto responseDto = ProductUpdateResponseDto.from(newProduct);
+
+
+        return responseDto;
     }
 }

@@ -2,6 +2,8 @@ package com.dodo.backendlab.product.controller;
 
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
 import com.dodo.backendlab.product.dto.ProductResponse;
+import com.dodo.backendlab.product.dto.ProductUpdateRequestDto;
+import com.dodo.backendlab.product.dto.ProductUpdateResponseDto;
 import com.dodo.backendlab.product.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +41,11 @@ public class ProductController {
         List<ProductResponse> productResponse = productService.getAllProducts();
 
         return new ResponseEntity<>(productResponse, HttpStatus.OK);
-
     }
+
+    @PutMapping("/{productId}")
+    public ResponseEntity<ProductUpdateResponseDto> updateProduct(@PathVariable("productId") Long id, @RequestBody ProductUpdateRequestDto requestDto){
+        productService.updateProduct(id, requestDto);
+    }
+
 }
