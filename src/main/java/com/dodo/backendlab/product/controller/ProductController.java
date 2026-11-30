@@ -1,8 +1,6 @@
 package com.dodo.backendlab.product.controller;
 
-import com.dodo.backendlab.product.domain.Product;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
-import com.dodo.backendlab.product.dto.ProductCreateResponseDto;
 import com.dodo.backendlab.product.dto.ProductResponse;
 import com.dodo.backendlab.product.service.ProductService;
 import jakarta.validation.Valid;
@@ -38,7 +36,7 @@ public class ProductController {
 
     @GetMapping
     public ResponseEntity<List<ProductResponse>> getAllProduct(){
-        List<ProductResponse> productResponse = productService.getProuctList();
+        List<ProductResponse> productResponse = productService.getAllProducts();
 
         return new ResponseEntity<>(productResponse, HttpStatus.OK);
 

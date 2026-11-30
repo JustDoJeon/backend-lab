@@ -2,7 +2,6 @@ package com.dodo.backendlab.product.service;
 
 import com.dodo.backendlab.product.domain.Product;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
-import com.dodo.backendlab.product.dto.ProductListResponse;
 import com.dodo.backendlab.product.dto.ProductResponse;
 import com.dodo.backendlab.product.exception.ProductNotFoundException;
 import com.dodo.backendlab.product.repository.ProductRepository;
@@ -10,7 +9,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -36,24 +34,12 @@ public class ProductServiceImpl implements ProductService {
 
 
     @Override
+    public List<ProductResponse> getAllProducts() {
 
-    public List<ProductResponse> getProuctList() {
-
-        List<Product> productList = productRepository.findAll();
-
-        List<ProductResponse> list = new ArrayList<>();
-
-        for (Product products : productList) {
-            ProductResponse productResponse = ProductResponse.builder()
-                    .id(products.getId())
-                    .name(products.getProductName())
-                    .price(products.getPrice())
-                    .stockQuantity(products.getStockQuantity())
-                    .build();
-            list.add(productResponse);
-        }
-
-        return list;
+        return productRepository.findAll()
+                .stream()
+                .map(product -> ProductResponse.from(product))
+                .toList();
 
     }
 
