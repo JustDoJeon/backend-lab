@@ -22,13 +22,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public ProductResponse getProduct(Long id) {
         Product product = productRepository.findById(id).orElseThrow(ProductNotFoundException::new);
-        ProductResponse productResponse = ProductResponse.builder()
-                .id(product.getId())
-                .name(product.getProductName())
-                .price(product.getPrice())
-                .stockQuantity(product.getStockQuantity())
-                .build();
-
+        ProductResponse productResponse = ProductResponse.from(product);
         return productResponse;
 
     }
