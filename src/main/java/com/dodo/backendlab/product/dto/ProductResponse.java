@@ -18,6 +18,7 @@ public record ProductResponse(
     public static ProductResponse from(Product product) {
      ProductResponse productResponse =
              ProductResponse.builder()
+                     .id(product.getId())
                      .name(product.getProductName())
                      .price(product.getPrice())
                      .stockQuantity(product.getStockQuantity())

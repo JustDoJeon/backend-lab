@@ -44,9 +44,22 @@ public class ProductController {
     }
 
     @PatchMapping("/{productId}")
-    public ResponseEntity<ProductResponse> updateProduct(@PathVariable("productId") Long id, @RequestBody ProductUpdateRequestDto requestDto) {
+    public ResponseEntity<ProductResponse> updateProduct(@PathVariable("productId") Long id, @Valid @RequestBody ProductUpdateRequestDto requestDto) {
         ProductResponse response = productService.updateProduct(id, requestDto);
-        return new ResponseEntity<>(response, HttpStatus.OK);
+        return ResponseEntity.ok(
+                productService.updateProduct(id, requestDto)
+        );
     }
 
+        @DeleteMapping("/{productId}")
+        public ResponseEntity<ProductResponse> deleteProduct(@PathVariable("productId") Long id) {
+             productService.deleteProduct(id);
+
+             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+
+
+
+
+
+    }
 }

@@ -17,4 +17,6 @@ public interface ProductService {
 
     ProductResponse updateProduct(Long id, ProductUpdateRequestDto productUpdateRequestDto);
 
+    void deleteProduct(Long id);
+
 }

@@ -4,7 +4,6 @@ import com.dodo.backendlab.product.domain.Product;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
 import com.dodo.backendlab.product.dto.ProductResponse;
 import com.dodo.backendlab.product.dto.ProductUpdateRequestDto;
-import com.dodo.backendlab.product.dto.ProductUpdateResponseDto;
 import com.dodo.backendlab.product.exception.ProductNotFoundException;
 import com.dodo.backendlab.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -72,5 +71,14 @@ public class ProductServiceImpl implements ProductService {
         productRepository.flush();
 
         return ProductResponse.from(existProduct);
+    }
+
+    @Override
+    public void deleteProduct(Long id) {
+        Product existProduct = productRepository.findById(id)
+                .orElseThrow(ProductNotFoundException::new);
+
+        productRepository.deleteById(id);
+
     }
 }
