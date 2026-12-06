@@ -62,6 +62,8 @@ public class ProductController {
     @GetMapping
     public ResponseEntity<ProductPageResponse> getProducts(
             @RequestParam(required = false) String name,
+            @RequestParam(required = false) int minPrice,
+            @RequestParam(required = false) int maxPrice,
             @RequestParam(defaultValue = "0")
             @Min(0) int page,
 
@@ -69,7 +71,7 @@ public class ProductController {
             @Min(1) @Max(100) int size
     ) {
         return ResponseEntity.ok(
-                productService.getProducts(page, size, name)
+                productService.getProducts(page, size, name,minPrice,maxPrice)
         );
     }
 

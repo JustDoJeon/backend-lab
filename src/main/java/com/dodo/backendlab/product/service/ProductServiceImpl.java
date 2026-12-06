@@ -83,7 +83,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public ProductPageResponse getProducts(int page, int size, String name) {
+    public ProductPageResponse getProducts(int page, int size, String name,int minPrice, int maxPrice) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"));
         Page<Product> productPage;
 
