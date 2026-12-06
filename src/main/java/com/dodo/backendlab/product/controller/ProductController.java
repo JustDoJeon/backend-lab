@@ -1,17 +1,17 @@
 package com.dodo.backendlab.product.controller;
 
-import com.dodo.backendlab.product.dto.*;
+import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
+import com.dodo.backendlab.product.dto.ProductPageResponse;
+import com.dodo.backendlab.product.dto.ProductResponse;
+import com.dodo.backendlab.product.dto.ProductUpdateRequestDto;
 import com.dodo.backendlab.product.service.ProductService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RequiredArgsConstructor
 @RequestMapping("/api/products")

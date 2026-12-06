@@ -71,6 +71,7 @@ public class ProductServiceImpl implements ProductService {
 
         return ProductResponse.from(existProduct);
     }
+
     @Transactional
     @Override
     public void deleteProduct(Long id) {
@@ -82,15 +83,20 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public ProductPageResponse getProducts(int page, int size,String name) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "id"));
+    public ProductPageResponse getProducts(int page, int size, String name) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"));
+        Page<Product> productPage;
 
-        Page<Product> productPage =
-                productRepository.findByProductNameContaining(name,pageable);
-
+        if (name == null || name.isBlank()) {
+            productPage =
+                    productRepository.findAll(pageable);
+        } else {
+            productPage =
+                    productRepository.findByProductNameContaining(name, pageable);
+        }
         Page<ProductResponse> productResponsePage =
                 productPage.map(ProductResponse::from);
 
-        return  ProductPageResponse.from(productResponsePage);
+        return ProductPageResponse.from(productResponsePage);
     }
 }
