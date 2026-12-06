@@ -1,12 +1,12 @@
 package com.dodo.backendlab.product.controller;
 
-import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
-import com.dodo.backendlab.product.dto.ProductResponse;
-import com.dodo.backendlab.product.dto.ProductUpdateRequestDto;
-import com.dodo.backendlab.product.dto.ProductUpdateResponseDto;
+import com.dodo.backendlab.product.dto.*;
 import com.dodo.backendlab.product.service.ProductService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,12 +36,12 @@ public class ProductController {
 
     }
 
-    @GetMapping
-    public ResponseEntity<List<ProductResponse>> getAllProduct() {
-        List<ProductResponse> productResponse = productService.getAllProducts();
-
-        return new ResponseEntity<>(productResponse, HttpStatus.OK);
-    }
+//    @GetMapping
+//    public ResponseEntity<List<ProductResponse>> getAllProduct() {
+//        List<ProductResponse> productResponse = productService.getAllProducts();
+//
+//        return new ResponseEntity<>(productResponse, HttpStatus.OK);
+//    }
 
     @PatchMapping("/{productId}")
     public ResponseEntity<ProductResponse> updateProduct(@PathVariable("productId") Long id, @Valid @RequestBody ProductUpdateRequestDto requestDto) {
@@ -56,9 +56,22 @@ public class ProductController {
 
              return ResponseEntity.noContent().build();
 
-
-
-
-
     }
+
+    //페이징 처리
+    @GetMapping
+    public ResponseEntity<ProductPageResponse> getProducts(
+            @RequestParam(required = false) String name,
+            @RequestParam(defaultValue = "0")
+            @Min(0) int page,
+
+            @RequestParam(defaultValue = "10")
+            @Min(1) @Max(100) int size
+    ) {
+        return ResponseEntity.ok(
+                productService.getProducts(page, size, name)
+        );
+    }
+
+
 }

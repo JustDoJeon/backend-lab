@@ -2,11 +2,16 @@ package com.dodo.backendlab.product.service;
 
 import com.dodo.backendlab.product.domain.Product;
 import com.dodo.backendlab.product.dto.ProductCreateRequestDto;
+import com.dodo.backendlab.product.dto.ProductPageResponse;
 import com.dodo.backendlab.product.dto.ProductResponse;
 import com.dodo.backendlab.product.dto.ProductUpdateRequestDto;
 import com.dodo.backendlab.product.exception.ProductNotFoundException;
 import com.dodo.backendlab.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -74,5 +79,18 @@ public class ProductServiceImpl implements ProductService {
 
         productRepository.delete(existProduct);
 
+    }
+
+    @Override
+    public ProductPageResponse getProducts(int page, int size,String name) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "id"));
+
+        Page<Product> productPage =
+                productRepository.findByProductNameContaining(name,pageable);
+
+        Page<ProductResponse> productResponsePage =
+                productPage.map(ProductResponse::from);
+
+        return  ProductPageResponse.from(productResponsePage);
     }
 }
